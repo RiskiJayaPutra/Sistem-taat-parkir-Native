@@ -1,341 +1,269 @@
-# 🚗 Sistem Taat Parkir Kampus
+# Sistem Taat Parkir Kampus
 
-Sistem informasi manajemen parkir kampus yang terintegrasi dengan fitur pelaporan pelanggaran, validasi petugas, dan sistem sanksi otomatis.
+Sistem informasi manajemen parkir kampus berbasis web dengan fitur pelaporan pelanggaran, validasi petugas, dan sistem sanksi otomatis.
 
-![Laravel](https://img.shields.io/badge/Laravel-11.x-red?style=flat&logo=laravel)
-![React](https://img.shields.io/badge/React-18.x-blue?style=flat&logo=react)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.x-38B2AC?style=flat&logo=tailwind-css)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat)
+## Deskripsi
 
-## 📋 Deskripsi
+Sistem Taat Parkir adalah aplikasi web yang dirancang untuk mengelola pelanggaran parkir di lingkungan kampus. Sistem ini memiliki 3 role pengguna dengan fungsi yang berbeda:
 
-Sistem Taat Parkir adalah aplikasi web untuk mengelola pelanggaran parkir di lingkungan kampus dengan 3 role pengguna:
+- **Admin**: Mengelola data mahasiswa, satpam, dan sistem sanksi
+- **Satpam**: Memvalidasi atau menolak laporan pelanggaran
+- **Mahasiswa**: Melaporkan pelanggaran dan melihat status parkir
 
-- **Admin** - Mengelola data mahasiswa, satpam, dan sistem sanksi
-- **Satpam** - Memvalidasi/menolak laporan pelanggaran
-- **Mahasiswa** - Melaporkan pelanggaran dan melihat status parkir
-
-## ✨ Fitur Utama
-
-### 👨‍💼 Admin Dashboard
-
-- ✅ Manajemen data mahasiswa (CRUD)
-- ✅ Manajemen akun satpam
-- ✅ Statistik dashboard real-time (total mahasiswa, satpam, banned users)
-- ✅ Grafik pelanggaran per prodi
-- ✅ Sistem unban pengguna
-- ✅ Upload foto KTM, STNK, dan foto mahasiswa
-
-### 🛡️ Satpam Dashboard
-
-- ✅ Validasi laporan pelanggaran
-- ✅ Statistik laporan (pending, valid, ditolak)
-- ✅ Preview foto bukti pelanggaran
-- ✅ Sistem sanksi otomatis (3-5 hari ban, hingga permanen)
-
-### 👨‍🎓 Mahasiswa Dashboard
-
-- ✅ Buat laporan pelanggaran dengan foto bukti
-- ✅ Status parkir dengan indikator ban (merah saat di-ban)
-- ✅ Riwayat pelanggaran pribadi
-- ✅ Manajemen laporan (lihat detail, batalkan pending)
-- ✅ Wall of Shame - Top 10 pelanggar bulan ini
-- ✅ Auto-redirect setelah laporan berhasil
-
-## 🛠️ Tech Stack
-
-### Backend
-
-- **Laravel 11** - PHP Framework
-- **Laravel Sanctum** - API Authentication
-- **MySQL** - Database
-- **Carbon** - Date/Time handling
-
-### Frontend
-
-- **React 18** - JavaScript Library
-- **Vite** - Build Tool & Dev Server
-- **React Router v6** - Client-side Routing
-- **Axios** - HTTP Client
-- **Framer Motion** - Animation Library
-- **TailwindCSS** - Utility-first CSS
-- **Heroicons** - Icon Library
-
-## 📦 Instalasi
-
-### Prerequisites
-
-- PHP >= 8.2
-- Composer
-- Node.js >= 18.x
-- MySQL/MariaDB
-- Git
-
-### 1️⃣ Clone Repository
-
-```bash
-git clone https://github.com/RiskiJayaPutra/Sistem-taat-parkir-menggunakan-laravel-tailwind-dan-react.git
-cd Sistem-taat-parkir-menggunakan-laravel-tailwind-dan-react
-```
-
-### 2️⃣ Setup Backend (Laravel)
-
-```bash
-cd sistem-parkir-api
-
-# Install dependencies
-composer install
-
-# Copy environment file
-copy .env.example .env  # Windows
-# atau
-cp .env.example .env    # Linux/Mac
-
-# Generate application key
-php artisan key:generate
-
-# Konfigurasi database di file .env
-# DB_DATABASE=sistem_parkir
-# DB_USERNAME=root
-# DB_PASSWORD=
-
-# Jalankan migrasi
-php artisan migrate
-
-# Link storage untuk upload foto
-php artisan storage:link
-
-# Jalankan seeder (optional)
-php artisan db:seed
-
-# Jalankan server
-php artisan serve
-```
-
-Backend akan berjalan di: `http://localhost:8000`
-
-### 3️⃣ Setup Frontend (React)
-
-```bash
-cd ../sistem-parkir-ui
-
-# Install dependencies
-npm install
-
-# Copy environment file
-copy .env.example .env  # Windows
-# atau
-cp .env.example .env    # Linux/Mac
-
-# Konfigurasi API URL di .env
-# VITE_API_BASE_URL=http://localhost:8000
-
-# Jalankan development server
-npm run dev
-```
-
-Frontend akan berjalan di: `http://localhost:5173`
-
-## 🗄️ Database Schema
-
-### Tabel Utama:
-
-- `users` - Data user (admin, satpam, mahasiswa)
-- `mahasiswa` - Detail mahasiswa
-- `jurusan` - Data jurusan
-- `prodi` - Program studi
-- `kendaraan` - Data kendaraan mahasiswa
-- `status_parkir` - Status ban mahasiswa
-- `laporan_pelanggaran` - Laporan pelanggaran
-- `kartu_parkir` - Kartu parkir (jika digunakan)
-
-## 🔐 Default Credentials
-
-Setelah menjalankan seeder:
-
-**Admin:**
-
-- Username: `admin`
-- Password: `password`
-
-**Satpam:**
-
-- Username: `satpam1`
-- Password: `password`
-
-**Mahasiswa:**
-
-- NPM: (sesuai data di database)
-- Password: (set saat admin membuat akun)
-
-## 📸 Screenshots
+## Fitur Utama
 
 ### Admin Dashboard
 
-![Admin Dashboard](docs/screenshots/admin-dashboard.png)
+- Manajemen data mahasiswa (Create, Read, Update, Delete)
+- Manajemen akun satpam
+- Statistik dashboard real-time
+- Grafik pelanggaran per program studi
+- Sistem unban pengguna
+- Filter data prodi khusus Teknik
 
-### Satpam Validasi
+### Satpam Dashboard
 
-![Satpam Dashboard](docs/screenshots/satpam-dashboard.png)
+- Validasi laporan pelanggaran dengan foto bukti
+- Penolakan laporan yang tidak valid
+- Statistik laporan (Pending, Valid, Ditolak)
+- View detail laporan dengan multiple foto
 
 ### Mahasiswa Dashboard
 
-![Mahasiswa Dashboard](docs/screenshots/mahasiswa-dashboard.png)
+- Pelaporan pelanggaran dengan upload 1-3 foto
+- Deskripsi pelanggaran
+- Edit laporan yang masih berstatus Pending
+- Batalkan laporan Pending
+- Tracking status laporan (Pending, Valid, Ditolak)
+- Notifikasi sanksi parkir
 
-### Buat Laporan
+## Sistem Sanksi
 
-![Buat Laporan](docs/screenshots/buat-laporan.png)
+Sistem sanksi bertingkat otomatis:
 
-## 🚀 Deployment
+1. Pelanggaran pertama: Ban parkir 3 hari
+2. Pelanggaran kedua: Ban parkir 5 hari
+3. Pelanggaran ketiga: Ban parkir permanen
 
-### Backend (Laravel)
+## Teknologi
 
-1. Upload ke server (shared hosting/VPS)
-2. Set environment production di `.env`
-3. Jalankan: `php artisan config:cache`
-4. Set document root ke folder `public`
+- **Backend**: PHP 8.2+
+- **Database**: MySQL 8.0+
+- **Frontend**: HTML5, CSS3, JavaScript (ES6+)
+- **Framework CSS**: Tailwind CSS 3.x (CDN)
+- **Icons**: Font Awesome 6.4.0
+- **Server**: Apache 2.4+
 
-### Frontend (React)
+## Persyaratan Sistem
 
-1. Build production: `npm run build`
-2. Upload folder `dist` ke server
-3. Configure web server (nginx/apache)
+- PHP versi 8.2 atau lebih tinggi
+- MySQL versi 8.0 atau lebih tinggi
+- Apache Web Server
+- Web Browser modern (Chrome, Firefox, Edge, Safari)
+- Extension PHP: mysqli, gd, json
 
-## 🔄 API Endpoints
+## Instalasi
 
-### Authentication
+### 1. Clone Repository
 
-- `POST /api/login` - Login
-- `POST /api/logout` - Logout
-- `GET /api/me` - Get current user
+```bash
+git clone https://github.com/RiskiJayaPutra/Sistem-taat-parkir-Native.git
+cd Sistem-taat-parkir-Native
+```
+
+### 2. Konfigurasi Database
+
+Buat database baru di MySQL:
+
+```sql
+CREATE DATABASE sistem_parkir_bdl;
+```
+
+Import file database:
+
+```bash
+mysql -u root -p sistem_parkir_bdl < database.sql
+```
+
+Atau gunakan phpMyAdmin untuk import file `database.sql`
+
+### 3. Konfigurasi Aplikasi
+
+Edit file `config/database.php` sesuai dengan konfigurasi MySQL Anda:
+
+```php
+define('DB_HOST', 'localhost');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+define('DB_NAME', 'sistem_parkir_bdl');
+```
+
+### 4. Jalankan Aplikasi
+
+Jika menggunakan Laragon:
+
+1. Start Apache dan MySQL
+2. Akses: `http://localhost/Sistem_parkir_bdl`
+
+Jika menggunakan XAMPP:
+
+1. Pindahkan folder ke `htdocs`
+2. Start Apache dan MySQL
+3. Akses: `http://localhost/Sistem_parkir_bdl`
+
+## Akun Default
+
+| Role      | Username   | Password                       |
+| --------- | ---------- | ------------------------------ |
+| Admin     | admin      | admin123                       |
+| Admin     | sititi     | 123456                         |
+| Satpam    | satpam1    | satpam123                      |
+| Mahasiswa | 2315061065 | (gunakan NIM sebagai password) |
+
+## Struktur Folder
+
+```
+Sistem_parkir_bdl/
+├── admin/              Dashboard dan fitur admin
+│   ├── dashboard.php
+│   ├── mahasiswa.php
+│   ├── mahasiswa-form.php
+│   ├── satpam.php
+│   └── satpam-form.php
+├── satpam/             Dashboard satpam
+│   └── dashboard.php
+├── mahasiswa/          Dashboard mahasiswa
+│   ├── dashboard.php
+│   ├── lapor.php
+│   └── lapor-edit.php
+├── assets/             File statis (CSS, JS, Images)
+│   ├── css/
+│   ├── js/
+│   └── images/
+├── config/             Konfigurasi sistem
+│   ├── database.php
+│   ├── session.php
+│   └── path.php
+├── includes/           Komponen reusable
+│   ├── header.php
+│   ├── footer.php
+│   └── functions.php
+├── uploads/            Foto bukti pelanggaran
+├── database.sql        Schema dan seed data
+├── index.php           Halaman utama
+├── login.php           Halaman login
+├── logout.php          Proses logout
+└── gerbang.php         Simulasi gerbang parkir
+```
+
+## Cara Penggunaan
+
+### Login
+
+1. Akses halaman login
+2. Masukkan username dan password sesuai role
+3. Sistem akan redirect ke dashboard sesuai role
 
 ### Admin
 
-- `GET /api/mahasiswa` - List mahasiswa
-- `POST /api/mahasiswa` - Create mahasiswa
-- `GET /api/admin/banned-users` - List banned users
-- `POST /api/admin/unban/{id}` - Unban user
-- `GET /api/admin/satpam` - List satpam
-- `POST /api/admin/satpam` - Create satpam
-- `DELETE /api/admin/satpam/{id}` - Delete satpam
+1. Kelola data mahasiswa di menu Data Mahasiswa
+2. Kelola akun satpam di menu Data Satpam
+3. Lihat statistik dan grafik di Dashboard
+4. Unban pengguna yang sudah selesai masa sanksi
 
 ### Satpam
 
-- `GET /api/laporan/pending` - Pending reports
-- `POST /api/laporan/{id}/validasi` - Validate report
-- `POST /api/laporan/{id}/tolak` - Reject report
-- `GET /api/laporan/satpam-stats` - Statistics
+1. Lihat laporan Pending di Dashboard
+2. Review foto bukti dan detail pelanggaran
+3. Klik "Validasi" untuk approve atau "Tolak" untuk reject
+4. Sistem otomatis menerapkan sanksi jika divalidasi
 
 ### Mahasiswa
 
-- `POST /api/laporan` - Create report
-- `GET /api/my-dashboard` - Personal dashboard data
-- `DELETE /api/laporan/{id}` - Cancel pending report
+1. Klik "Lapor Pelanggaran" untuk membuat laporan baru
+2. Input plat nomor, deskripsi, dan upload 1-3 foto
+3. Edit laporan yang masih Pending jika ada kesalahan
+4. Batalkan laporan Pending jika tidak jadi melaporkan
+5. Pantau status laporan di Dashboard
 
-### Reports
+## Keamanan
 
-- `GET /api/report/top-pelanggar` - Top 10 violators
-- `GET /api/report/per-prodi` - Statistics per department
+- Password di-hash menggunakan bcrypt
+- Prepared statements untuk mencegah SQL Injection
+- Session management untuk autentikasi
+- Role-based access control (RBAC)
+- XSS protection dengan htmlspecialchars()
+- File upload validation
 
-## 🏗️ Struktur Project
+## Database Schema
 
-```
-Sistem-taat-parkir/
-├── sistem-parkir-api/          # Laravel Backend
-│   ├── app/
-│   │   ├── Http/Controllers/
-│   │   ├── Models/
-│   │   └── Providers/
-│   ├── config/
-│   ├── database/
-│   │   ├── migrations/
-│   │   └── seeders/
-│   ├── routes/
-│   │   └── api.php
-│   └── storage/
-│       └── app/public/         # Uploaded photos
-│
-└── sistem-parkir-ui/           # React Frontend
-    ├── public/
-    ├── src/
-    │   ├── api/
-    │   │   └── axiosClient.js
-    │   ├── layouts/
-    │   │   └── AuthenticatedLayout.jsx
-    │   ├── pages/
-    │   │   ├── AdminDashboard.jsx
-    │   │   ├── SatpamDashboard.jsx
-    │   │   ├── MahasiswaDashboard.jsx
-    │   │   └── BuatLaporanPage.jsx
-    │   ├── router.jsx
-    │   ├── App.jsx
-    │   └── main.jsx
-    └── package.json
-```
+### Tabel Users
 
-## 🐛 Troubleshooting
+Menyimpan data semua pengguna (Admin, Satpam, Mahasiswa)
 
-### Backend Error "SQLSTATE connection refused"
+### Tabel Mahasiswa
 
-- Pastikan MySQL service berjalan
-- Cek kredensial database di `.env`
-- Jalankan: `php artisan config:clear`
+Menyimpan data lengkap mahasiswa termasuk NIM, jurusan, prodi
 
-### Frontend Error "Network Error"
+### Tabel Kendaraan
 
-- Pastikan backend berjalan di port 8000
-- Cek `VITE_API_BASE_URL` di `.env`
-- Pastikan CORS sudah dikonfigurasi
+Menyimpan data kendaraan mahasiswa (plat nomor, merk, warna)
 
-### Upload Foto Error
+### Tabel Laporan Pelanggaran
 
-- Jalankan: `php artisan storage:link`
-- Cek permission folder `storage`
-- Pastikan max upload di `php.ini`: `upload_max_filesize=2M`
+Menyimpan laporan pelanggaran dengan foto bukti (JSON array)
 
-## 📝 Changelog
+### Tabel Status Parkir
 
-### Version 1.0.0 (November 2025)
+Menyimpan status ban parkir mahasiswa dengan masa aktif
 
-- ✅ Initial release
-- ✅ 8 Major features implemented:
-  1. Admin satpam management
-  2. Satpam dashboard stats
-  3. Admin dashboard stats fix
-  4. Edit mahasiswa improvements
-  5. Mahasiswa dashboard overhaul
-  6. User names in all dashboards
-  7. Report creation fixes
-  8. Performance optimization (eager loading)
+### Tabel Jurusan & Prodi
 
-## 🤝 Contributing
+Menyimpan data jurusan dan program studi
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+## Troubleshooting
 
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+### Error: Connection failed
 
-## 📄 License
+- Pastikan MySQL service sudah berjalan
+- Cek konfigurasi di `config/database.php`
+- Pastikan database sudah dibuat dan diimport
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+### Upload foto gagal
 
-## 👨‍💻 Author
+- Cek permission folder `uploads/` (harus writable)
+- Cek php.ini untuk `upload_max_filesize` dan `post_max_size`
+- Pastikan format file adalah image (jpg, png, gif)
 
-**Riski Jaya Putra**
+### Login gagal
 
-- GitHub: [@RiskiJayaPutra](https://github.com/RiskiJayaPutra)
+- Pastikan username dan password benar
+- Cek apakah data users sudah ada di database
+- Clear browser cache dan cookies
 
-## 🙏 Acknowledgments
+## Kontribusi
 
-- Laravel Documentation
-- React Documentation
-- TailwindCSS
-- Heroicons
-- Framer Motion
+Kontribusi sangat diterima. Silakan buat Pull Request dengan perubahan yang jelas.
 
----
+1. Fork repository
+2. Buat branch fitur (`git checkout -b fitur-baru`)
+3. Commit perubahan (`git commit -m 'Menambah fitur baru'`)
+4. Push ke branch (`git push origin fitur-baru`)
+5. Buat Pull Request
 
-⭐ **Jika project ini membantu, jangan lupa beri star!** ⭐
+## Lisensi
+
+Project ini dilisensikan di bawah MIT License - lihat file [LICENSE](LICENSE) untuk detail.
+
+## Kontak
+
+Riski Jaya Putra - [@RiskiJayaPutra](https://github.com/RiskiJayaPutra)
+
+Project Link: [https://github.com/RiskiJayaPutra/Sistem-taat-parkir-Native](https://github.com/RiskiJayaPutra/Sistem-taat-parkir-Native)
+
+## Acknowledgments
+
+- Tailwind CSS untuk framework CSS
+- Font Awesome untuk icon library
+- MySQL untuk database management
+- PHP community untuk dokumentasi dan support
